@@ -5,4 +5,4 @@ data/com.github.forklore.Lexicon.metainfo.xml.in
 data/com.github.forklore.Lexicon.gschema.xml
 src/main.py
 src/window.py
-src/window.ui
+src/window.blp

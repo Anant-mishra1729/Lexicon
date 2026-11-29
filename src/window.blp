@@ -1,0 +1,123 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $LexiconWindow: Adw.ApplicationWindow {
+  title: _("Lexicon");
+  default-width: 800;
+  default-height: 700;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      [end]
+      MenuButton {
+        primary: true;
+        icon-name: "open-menu-symbolic";
+        tooltip-text: _("Main Menu");
+        menu-model: primary_menu;
+      }
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      Adw.Clamp {
+        maximum-size: 520;
+        valign: start;
+        margin-top: 96;
+        margin-bottom: 36;
+        margin-start: 24;
+        margin-end: 24;
+
+        Box {
+          orientation: vertical;
+          spacing: 12;
+
+          Label {
+            label: _("Lexicon");
+
+            styles [
+              "home-title",
+            ]
+          }
+
+          Label {
+            label: _("Discover, learn, and collect words.");
+            margin-bottom: 20;
+
+            styles [
+              "home-subtitle",
+            ]
+          }
+
+          SearchEntry search_entry {
+            placeholder-text: _("Search for a word…");
+            hexpand: true;
+
+            styles [
+              "search-entry",
+            ]
+          }
+
+          Stack content_stack {
+            transition-type: crossfade;
+            vhomogeneous: false;
+            margin-top: 6;
+
+            StackPage {
+              name: "idle";
+
+              child: Box {};
+            }
+
+            StackPage {
+              name: "results";
+
+              child: ListBox suggestion_list {
+                selection-mode: none;
+
+                styles [
+                  "boxed-list",
+                  "search-results",
+                ]
+              };
+            }
+
+            StackPage {
+              name: "empty";
+
+              child: Adw.StatusPage {
+                styles [
+                  "search-empty",
+                ]
+
+                icon-name: "system-search-symbolic";
+                title: _("No Words Found");
+                description: _("Try searching for a different spelling.");
+              };
+            }
+          }
+        }
+      }
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_About Lexicon");
+      action: "app.about";
+    }
+  }
+}

@@ -1,83 +1,85 @@
+/* Lexicon – GTK4 / libadwaita (flat suggestion list, no boxed-list) */
+
 .home-title {
-    font-size: 2.6rem;             
+    font-size: 2.6em;
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -1px;
 }
 
 .home-subtitle {
-    font-size: 1.05rem;
-    color: @window_fg_color;
-    opacity: 0.65;                 
+    font-size: 1.05em;
+    opacity: 0.65;
 }
 
-.search-entry {
+/* Search entry */
+entry.search-entry,
+searchentry.search-entry {
     min-height: 48px;
     padding: 0 14px;
-    font-size: 1.05rem;
+    font-size: 1.05em;
     border-radius: 12px;
 }
 
-.search-results {
-    background: transparent;
+/* Suggestion list: flat rows, no card/boxed styling */
+list.search-results {
+    background: none;
+    box-shadow: none;
+    border: none;
 }
 
-.search-results > row {
+list.search-results > row {
     min-height: 52px;
     padding: 4px 12px;
     margin: 2px 0;
+    border: none;
     border-radius: 12px;
     background: none;
     box-shadow: none;
     transition: background-color 150ms ease;
 }
 
-.search-results > row:hover {
+list.search-results > row:hover {
     background-color: alpha(@window_fg_color, 0.07);
 }
 
-.search-results > row:active {
+list.search-results > row:active {
     background-color: alpha(@window_fg_color, 0.11);
 }
 
-.search-results > row:selected {
-    background-color: alpha(@window_fg_color, 0.10);
-}
-
-.search-results > row:focus-visible {
+list.search-results > row:focus-visible {
     outline: 2px solid alpha(@accent_color, 0.8);
     outline-offset: -2px;
 }
 
-.pos-label {
+/* Part-of-speech pills */
+label.pos-label {
     padding: 2px 10px;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.8em;
     font-weight: 700;
-    letter-spacing: 0.02em;
 }
 
-.pos-label.noun {
-    color: mix(@blue_3, @window_fg_color, 0.30);
+label.pos-label.noun {
+    color: mix(@blue_3, @window_fg_color, 0.3);
     background-color: alpha(@blue_3, 0.18);
 }
 
-.pos-label.verb {
-    color: mix(@green_4, @window_fg_color, 0.30);
+label.pos-label.verb {
+    color: mix(@green_4, @window_fg_color, 0.3);
     background-color: alpha(@green_4, 0.18);
 }
 
-.pos-label.adjective {
-    color: mix(@purple_3, @window_fg_color, 0.30);
+label.pos-label.adjective {
+    color: mix(@purple_3, @window_fg_color, 0.3);
     background-color: alpha(@purple_3, 0.18);
 }
 
-.pos-label.adverb {
-    color: mix(@orange_3, @window_fg_color, 0.30);
+label.pos-label.adverb {
+    color: mix(@orange_3, @window_fg_color, 0.3);
     background-color: alpha(@orange_3, 0.18);
 }
 
-
-.search-empty {
-    background: transparent;
+/* Empty state */
+statuspage.search-empty {
     padding: 24px 0;
 }
