@@ -30,6 +30,7 @@ lexicon_sources = [
   '__init__.py',
   'main.py',
   'window.py',
+  'database.py',
 ]
 
 install_data(lexicon_sources, install_dir: moduledir)
