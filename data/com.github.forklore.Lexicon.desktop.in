@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Lexicon
+Exec=lexicon
+Icon=com.github.forklore.Lexicon
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

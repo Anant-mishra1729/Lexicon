@@ -1,0 +1,8 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/com.github.forklore.Lexicon.desktop.in
+data/com.github.forklore.Lexicon.metainfo.xml.in
+data/com.github.forklore.Lexicon.gschema.xml
+src/main.py
+src/window.py
+src/window.ui

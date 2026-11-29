@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="lexicon">
+	<schema id="com.github.forklore.Lexicon" path="/com/github/forklore/Lexicon/">
+	</schema>
+</schemalist>
