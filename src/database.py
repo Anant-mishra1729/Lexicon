@@ -49,3 +49,24 @@ def search_words(query, limit=15):
 
     finally:
         conn.close()
+
+def random_word():
+    db_uri = f"file:{quote(str(DATABASE_PATH))}?mode=ro"
+    conn = sqlite3.connect(db_uri, uri=True)
+
+    try:
+        rows = conn.execute(
+            """
+            SELECT w.norm, w.pos, s.definition
+            FROM words w join synsets s on s.id = w.synset_id
+            WHERE w.frequency >= 3 and rank = 1
+            ORDER BY RANDOM()
+            LIMIT 1;
+
+            """
+        ).fetchone()
+
+        return rows
+
+    finally:
+        conn.close()

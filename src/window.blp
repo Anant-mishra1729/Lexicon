@@ -4,101 +4,189 @@ using Adw 1;
 template $LexiconWindow: Adw.ApplicationWindow {
   title: _("Lexicon");
   default-width: 800;
-  default-height: 700;
+  default-height: 800;
 
-  content: Adw.ToolbarView {
-    [top]
-    Adw.HeaderBar {
-      [end]
-      MenuButton {
-        primary: true;
-        icon-name: "open-menu-symbolic";
-        tooltip-text: _("Main Menu");
-        menu-model: primary_menu;
-      }
+  Adw.Breakpoint {
+    condition ("max-width: 600sp")
+
+    setters {
+      split_view.collapsed: true;
     }
+  }
 
-    content: ScrolledWindow {
-      hscrollbar-policy: never;
+  // 1. Wrap everything in Adw.OverlaySplitView
+  content: Adw.OverlaySplitView split_view {
+    // 2. Define the Sidebar
+    sidebar: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        // Move the main menu to the sidebar header (standard GNOME pattern)
 
-      Adw.Clamp {
-        maximum-size: 520;
-        valign: start;
-        margin-top: 96;
-        margin-bottom: 36;
-        margin-start: 24;
-        margin-end: 24;
+        [end]
+        MenuButton {
+          primary: true;
+          icon-name: "open-menu-symbolic";
+          tooltip-text: _("Main Menu");
+          menu-model: primary_menu;
+        }
+      }
 
-        Box {
-          orientation: vertical;
-          spacing: 12;
+      content: ScrolledWindow {
+        ListBox sidebar_list {
+          styles [
+            "navigation-sidebar",
+          ]
 
-          Label {
-            label: _("Lexicon");
-
-            styles [
-              "home-title",
-            ]
+          Adw.ActionRow {
+            title: _("Search");
+            icon-name: "system-search-symbolic";
           }
 
-          Label {
-            label: _("Discover, learn, and collect words.");
-            margin-bottom: 20;
-
-            styles [
-              "home-subtitle",
-            ]
+          Adw.ActionRow {
+            title: _("Saved Words");
+            icon-name: "starred-symbolic";
           }
+        }
+      };
+    };
 
-          SearchEntry search_entry {
-            placeholder-text: _("Search for a word…");
-            hexpand: true;
+    // 3. Your existing ToolbarView becomes the main content
+    content: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        // Add a button to toggle the sidebar when collapsed or hidden
 
-            styles [
-              "search-entry",
-            ]
-          }
+        [start]
+        ToggleButton {
+          icon-name: "sidebar-show-symbolic";
+          tooltip-text: _("Toggle Sidebar");
+          active: bind split_view.show-sidebar bidirectional;
+        }
+      }
 
-          Stack content_stack {
-            transition-type: crossfade;
-            vhomogeneous: false;
-            margin-top: 6;
+      content: ScrolledWindow {
+        hscrollbar-policy: never;
 
-            StackPage {
-              name: "idle";
+        Adw.Clamp {
+          maximum-size: 520;
+          valign: start;
+          margin-top: 96;
+          margin-bottom: 36;
+          margin-start: 24;
+          margin-end: 24;
 
-              child: Box {};
-            }
+          Box {
+            orientation: vertical;
+            spacing: 12;
 
-            StackPage {
-              name: "results";
+            Box word_card {
+              orientation: vertical;
+              spacing: 8;
+              halign: fill;
+              hexpand: true;
+              margin-top: 0;
 
-              child: ListBox suggestion_list {
-                selection-mode: none;
+              styles [
+                "random-word-card",
+              ]
+
+              Label {
+                label: _("WORD OF THE CLICK");
+                halign: start;
+                xalign: 0;
 
                 styles [
-                  "boxed-list",
-                  "search-results",
+                  "random-word-eyebrow",
                 ]
-              };
+              }
+
+              Label random_word_label {
+                label: _("Word for your click");
+                halign: start;
+                xalign: 0;
+                wrap: true;
+                justify: left;
+
+                styles [
+                  "random-word-title",
+                ]
+              }
+
+              Label random_pos_label {
+                label: _("Noun");
+                halign: start;
+
+                styles [
+                  "pos-label",
+                  "noun",
+                ]
+              }
+
+              Label random_definition_label {
+                label: _("A definition will appear here.");
+                halign: start;
+                xalign: 0;
+                wrap: true;
+                justify: left;
+                max-width-chars: 55;
+                selectable: true;
+
+                styles [
+                  "random-word-definition",
+                ]
+              }
             }
 
-            StackPage {
-              name: "empty";
+            SearchEntry search_entry {
+              placeholder-text: _("Search for a word…");
+              hexpand: true;
 
-              child: Adw.StatusPage {
-                styles [
-                  "search-empty",
-                ]
+              styles [
+                "search-entry",
+              ]
+            }
 
-                icon-name: "system-search-symbolic";
-                title: _("No Words Found");
-                description: _("Try searching for a different spelling.");
-              };
+            Stack content_stack {
+              transition-type: crossfade;
+              vhomogeneous: false;
+              margin-top: 6;
+
+              StackPage {
+                name: "idle";
+
+                child: Box {};
+              }
+
+              StackPage {
+                name: "results";
+
+                child: ListBox suggestion_list {
+                  selection-mode: none;
+
+                  styles [
+                    "boxed-list",
+                    "search-results",
+                  ]
+                };
+              }
+
+              StackPage {
+                name: "empty";
+
+                child: Adw.StatusPage {
+                  styles [
+                    "search-empty",
+                  ]
+
+                  icon-name: "system-search-symbolic";
+                  title: _("No Words Found");
+                  description: _("Try searching for a different spelling.");
+                };
+              }
             }
           }
         }
-      }
+      };
     };
   };
 }
